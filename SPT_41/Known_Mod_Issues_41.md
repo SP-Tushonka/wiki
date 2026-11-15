@@ -2,7 +2,7 @@
 title: Known Mod Issues for SPT 4.1
 description: Known EFT issues and possible fixes for SPT 4.1.
 published: true
-date: 2026-10-13T02:26:28.400Z
+date: 2026-11-15T05:40:50.164Z
 tags: 
 editor: markdown
 dateCreated: 2026-08-08T15:13:45.705Z
@@ -63,7 +63,11 @@ Add the `id` that's in the error message to `\SPT_Runtime\user\mods\ODT-ItemInfo
 ## Looting a bot only displays a bugged tactical rig
 Update [WTT - Content Backport](<https://sp-mod.com/mod/2512/wtt-content-backport>).
 
+## Infinite loading into a raid with [SWAG + Donuts](https://sp-mod.com/mod/3306/swag-donuts)
+[Uninstall it](/SPT_4x/Uninstalling_Mods).
 
+## Infinite loading into a raid with [SWAG + Donuts](<https://sp-mod.com/mod/3306/swag-donuts>)
+[Uninstall it](<https://wiki.sp-tushonka.com/SPT_4x/Uninstalling_Mods>).
 
 
 # See also
