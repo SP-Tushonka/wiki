@@ -1,8 +1,8 @@
 ---
 title: Maunal Installation Instructions for SPT
 description: 
-published: true
-date: 2026-08-25T23:02:44.294Z
+published: false
+date: 2026-11-15T05:39:58.160Z
 tags: 
 editor: markdown
 dateCreated: 2026-08-08T11:24:29.696Z
