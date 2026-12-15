@@ -91,7 +91,7 @@ To find where something went, search the interop `Assembly-CSharp.dll` in ILSpy 
 
 The client moved from Unity 2022.3 to Unity 6 (`6000.5.7f1`). Some Unity APIs are obsolete now, and the compiler warns about those. Others behave differently without a warning, so test what you use. Unity also removes engine methods the game never calls. The interop rebuilds most of them, and your IDE warns about the rest (`SPT0107`).
 
-Rebuild your AssetBundles with Unity `6000.5.7f1`. Bundles built with 2022.3 can fail to load or render wrongly in Unity 6.
+Rebuild your AssetBundles with Unity `6000.5.7f1`. Bundles built with 2022.3 can fail to load or render wrongly in Unity 6. The `unity6` branch of the [WTT SDK](https://github.com/WelcomeToThursday/WTT-SDK-Public/tree/unity6) is a Unity project set up for that version.
 
 ## 9. Test
 
