@@ -75,7 +75,7 @@ public class Plugin : BasePlugin
 
 ## Step 4: A patch
 
-SPT's `ModulePatch` wraps Harmony. You name the method to patch and mark your static patch methods with `[PatchPrefix]`, `[PatchPostfix]`, `[PatchFinalizer]` or `[PatchReverse]`.
+SPT's `ModulePatch` wraps Harmony. You name the method to patch and mark your static patch methods with `[PatchPrefix]`, `[PatchPostfix]`, `[PatchFinalizer]` or `[PatchReverse]`. Always patch this way. SPT will disable mods that use Harmony directly.
 
 This patch runs when a raid starts. It shows a message and starts the timer from the next step.
 

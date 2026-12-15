@@ -76,7 +76,7 @@ To find where something went, search the interop `Assembly-CSharp.dll` in ILSpy 
 - **Transpilers and IL manipulators** need a rewrite, because IL2CPP has no IL to change. The usual replacement is a prefix that returns `false` and reimplements the method, or a pair of patches on the methods it calls.
 - **Reverse patches** still call the original without your patches. A transpiler inside one has no game code to change. Use `Il2CppBaseCall.CreateBaseCall` to call a base implementation.
 - **Check every target** after porting. The game may never run a patch that worked on Mono (`SPT0001`, `SPT0002`), or run it for other methods too (`SPT0003`). The [patching section](/modding/SPT_50_Modding/Working_With_IL2CPP#patching) explains what to patch instead.
-- `[HarmonyPatch]` attributes with `Harmony.PatchAll` still work if you used them instead of `ModulePatch`.
+- **Harmony patches** have to use [`ModulePatch`](/modding/SPT_50_Modding/Client_Modding_Guide_50#step-4-a-patch). SPT will disable mods that patch through `[HarmonyPatch]`, `Harmony.PatchAll` or `harmony.Patch` (`SPT0014`). When every mod patches the same way, the code is easier to read and to check with tools.
 
 ## 7. Code that touches game objects
 
