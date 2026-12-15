@@ -289,7 +289,7 @@ Check these before you patch something. Your IDE [warns](/modding/NuGet_Packages
 
 ## Letting an AI read it
 
-An MCP server connects an AI assistant such as Claude Code, Codex, Cursor or VS Code to your running disassembler. The assistant can then decompile functions, follow references and read memory itself, and you ask it questions in plain language. Apply the names first. Without them the assistant only sees addresses.
+An MCP server connects an AI assistant such as Claude Code, Codex, Cursor or VS Code to your running disassembler. The assistant can then decompile functions, follow references and read memory itself, and you ask it questions in plain language. Apply the names first as without them the assistant only sees addresses.
 
 ### IDA
 
