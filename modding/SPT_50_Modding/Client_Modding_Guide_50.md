@@ -11,7 +11,7 @@ dateCreated: 2026-12-07T00:00:00.000Z
 > This page applies to SPT version `5.0`
 {.is-info}
 
-This guide builds a small plugin that logs the map name when a raid starts and counts how long the raid has been running. It assumes you know C#. If you are new to it, start with the [Microsoft C# tutorials](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/).
+This guide builds a small plugin with a raid timer. It shows a message when a raid starts, then tells you every five minutes how long you have been in it. It assumes you know C#. If you are new to it, start with the [Microsoft C# tutorials](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/).
 
 If you are moving an existing 4.1 mod over, read [Porting client mods from 4.1](/modding/SPT_50_Modding/Porting_Client_Mods_41_to_50) after this page.
 
@@ -43,6 +43,7 @@ Your IDE now shows [warnings for IL2CPP mistakes](/modding/NuGet_Packages#warnin
 
 ```csharp
 using BepInEx;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 
@@ -53,18 +54,22 @@ namespace MyMod;
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource LogSource;
+    internal static ConfigEntry<int> Interval;
 
     public override void Load()
     {
         LogSource = Log;
+        Interval = Config.Bind("Raid timer", "Minutes between messages", 5, "How often the timer tells you how long you have been in the raid");
+
         new RaidStartPatch().Enable();
-        AddComponent<RaidTimer>();
+
         LogSource.LogInfo("My Mod loaded");
     }
 }
 ```
 
 - `BasePlugin` replaces BepInEx 5's `BaseUnityPlugin`. It is not a Unity component, so it has no `Update`. `Load` runs once when BepInEx loads the plugin.
+- `Config.Bind` creates a setting. BepInEx saves it in `BepInEx\config\com.yourname.mymod.cfg`, and players can change it in the mod settings in the game.
 - The dependency on `com.sptushonka.core` makes your plugin load after SPT's core module. That module also installs the main thread dispatcher, which makes `await` resume on Unity's main thread.
 - Give your plugin a GUID nobody else uses. Reverse domain style with your own name works well.
 
@@ -72,9 +77,12 @@ public class Plugin : BasePlugin
 
 SPT's `ModulePatch` wraps Harmony. You name the method to patch and mark your static patch methods with `[PatchPrefix]`, `[PatchPostfix]`, `[PatchFinalizer]` or `[PatchReverse]`.
 
+This patch runs when a raid starts. It shows a message and starts the timer from the next step.
+
 ```csharp
 using System.Reflection;
 using EFT;
+using EFT.Communications;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
 
@@ -91,6 +99,8 @@ public class RaidStartPatch : ModulePatch
     public static void Postfix(GameWorld __instance)
     {
         Plugin.LogSource.LogInfo($"Raid started on {__instance.LocationId}");
+        NotificationManager.DisplayMessageNotification("Raid timer started");
+        __instance.gameObject.AddComponent<RaidTimer>();
     }
 }
 ```
@@ -107,7 +117,7 @@ Anything that needs to run every frame goes in a `MonoBehaviour`:
 
 ```csharp
 using System;
-using EFT;
+using EFT.Communications;
 using UnityEngine;
 
 namespace MyMod;
@@ -119,24 +129,52 @@ public class RaidTimer : MonoBehaviour
     }
 
     private float _elapsed;
+    private float _sinceMessage;
 
     private void Update()
     {
-        if (Comfort.Common.Singleton<GameWorld>.Instance == null)
+        _elapsed += Time.deltaTime;
+        _sinceMessage += Time.deltaTime;
+
+        if (_sinceMessage < Plugin.Interval.Value * 60f)
         {
-            _elapsed = 0f;
             return;
         }
 
-        _elapsed += Time.deltaTime;
+        _sinceMessage = 0f;
+        NotificationManager.DisplayMessageNotification($"Raid time: {_elapsed / 60f:0} min");
+    }
+
+    private void OnDestroy()
+    {
+        Plugin.LogSource.LogInfo($"The raid lasted {_elapsed / 60f:0.0} minutes");
     }
 }
 ```
 
-- Every class that derives from a game or Unity type needs the `IntPtr` constructor. The game creates the native object and hands your class a pointer to it.
-- The class registers itself with IL2CPP the first time you use it. `AddComponent<RaidTimer>()` in `Load` does that and puts the component on an object that lives for the whole session.
+Every class that derives from a game or Unity type needs the `IntPtr` constructor. The game creates the native object and hands your class a pointer to it.
 
-## Step 6: Build and deploy
+## Step 6: How the parts connect
+
+Nothing in your dll starts by itself. BepInEx only calls `Load`, and everything else has to start from there.
+
+1. `Load` enables the patch.
+2. A raid starts. The game calls `GameWorld.OnGameStarted`, and your postfix runs right after it.
+3. The postfix adds a `RaidTimer` to the game world. Unity now calls its `Update` every frame.
+4. `Update` counts the time and shows the message.
+5. The raid ends. The game destroys the game world and your timer with it, so the next raid starts with a new one.
+
+Where you register something decides how long it runs:
+
+| What | How to register it | How long it runs |
+|---|---|---|
+| A patch | `new RaidStartPatch().Enable()` in `Load` | Until the game closes or you call `Disable()` on it |
+| A component for one raid | `__instance.gameObject.AddComponent<RaidTimer>()` in the raid start patch | Until the raid ends |
+| A component that always runs | `AddComponent<MyComponent>()` in `Load` | Until the game closes |
+
+You don't have to register the component class with IL2CPP. That happens the first time you add it. A class that game code creates first, for example from a prefab or from JSON, needs [one extra line](/modding/SPT_50_Modding/Working_With_IL2CPP#your-own-classes) in `Load`.
+
+## Step 7: Build and deploy
 
 Copy `MyMod.dll` to `[game folder]\BepInEx\plugins\MyMod\`. Copy `MyMod.pdb` next to it as well. With the pdb your exceptions show file names and line numbers.
 
@@ -156,7 +194,9 @@ Close the game before building. A running game locks the dll.
 
 Release your mod as a zip that unpacks over the game folder, with the dll at `BepInEx\plugins\MyMod\MyMod.dll`.
 
-## Step 7: Logs
+Start a raid to try it. Set the interval to 1 minute while you test.
+
+## Step 8: Logs
 
 | File | What is in it |
 |---|---|
