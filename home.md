@@ -71,6 +71,8 @@ Running into issues? Find solutions here:
 Interested in creating your own content for SPT?
 
 - [Modding Resources](/modding/Modding_Resources): Resources to start creating SPT mods.
+- [SPT 4.1 Modding](/modding/SPT_41_Modding): Making client and server mods for SPT 4.1.
+- [SPT 5.0 Modding](/modding/SPT_50_Modding): Making client and server mods for SPT 5.0.
 
 ## Contribute!
 

@@ -8,7 +8,7 @@ editor: markdown
 dateCreated: 2026-08-08T11:24:48.686Z
 ---
 
-> This page applies to SPT version `4.0` and `4.1`
+> This page applies to SPT version `4.0`, `4.1` and `5.0`
 {.is-info}
 
 Resources to get started making mods. It is recommended to begin with server mods.
@@ -32,6 +32,20 @@ Resources to get started making mods. It is recommended to begin with server mod
 - [Tutorial: How to debug the game client with dnSpy](/modding/tutorials/debug_dnSpy)
 - [Bepinex docs](https://docs.bepinex.dev/)
 - [Harmony docs](https://harmony.pardeike.net/articles/intro.html)
+- [NuGet packages](/modding/NuGet_Packages)
+- [UnityExplorer](/modding/tutorials/UnityExplorer)
+
+### SPT 4.1:
+- [SPT 4.1 Modding](/modding/SPT_41_Modding)
+- [Moving client mods from 4.0](/modding/SPT_41_Modding/Client_40_to_41)
+- [Moving server mods from 4.0](/modding/SPT_41_Modding/Server_40_to_41)
+
+### SPT 5.0:
+- [SPT 5.0 Modding](/modding/SPT_50_Modding)
+- [Client modding guide](/modding/SPT_50_Modding/Client_Modding_Guide_50)
+- [Working with IL2CPP](/modding/SPT_50_Modding/Working_With_IL2CPP)
+- [Porting client mods from 4.1](/modding/SPT_50_Modding/Porting_Client_Mods_41_to_50)
+- [Reading the game's native code](/modding/SPT_50_Modding/Reading_Native_Code)
 
 ### Item Creation
 - [Tutorial: How to SDK Creating Custom Weapon](<https://docs.google.com/document/d/1miWuhu9Jgr-P_HKsAaYMxiz3i4wbq7hn1FSDGEJzo1A/>)
