@@ -149,7 +149,33 @@ A class that derives from a game or Unity type is added to IL2CPP, so the game c
 
 ### Creating one from code
 
-To create your subclass of a plain game class with `new`, pass `ClassInjector.DerivedConstructorPointer<T>()` to the base constructor (`SPT0305`). That only allocates the object. `ClassInjector.InvokeBaseConstructor<TBase>` then runs the constructor of the game class, with the arguments that constructor takes (`SPT0306`, `SPT0310`).
+To create your subclass of a plain game class with `new`, put `[GameClass]` on it and declare a `partial` constructor that takes the same arguments as the constructor of the game class. The analyzers write the rest, then run your `OnCreated`.
+
+```csharp
+using SPTushonka.GameClasses;
+
+[GameClass]
+public partial class FoldableBackpack : Backpack
+{
+    [GameComponent]
+    public partial FoldableComponent Foldable { get; set; }
+
+    public partial FoldableBackpack(string id, FoldableBackpackTemplate template);
+
+    partial void OnCreated(string id, FoldableBackpackTemplate template)
+    {
+        Foldable = new FoldableComponent(this, template.Cast<IFoldableComponentTemplate>());
+        Components.Add(Foldable);
+    }
+}
+```
+
+- `OnCreated` takes the same parameters as the constructor. You can leave it out.
+- `OnCreated` doesn't run for objects the game creates itself, such as templates it reads from JSON.
+- A class that derives from `FoldableBackpack` can have its own partial constructor. The `OnCreated` of `FoldableBackpack` runs first.
+- `SPT0404` tells you why a constructor can't be written.
+
+You can also write the constructor yourself. Pass `ClassInjector.DerivedConstructorPointer<T>()` to the base constructor (`SPT0305`). That only allocates the object. `ClassInjector.InvokeBaseConstructor<TBase>` then runs the constructor of the game class, with the arguments that constructor takes (`SPT0306`, `SPT0310`).
 
 ```csharp
 public class MyController : SomeGameController
@@ -166,7 +192,7 @@ public class MyController : SomeGameController
 }
 ```
 
-The game's constructor can call methods you override before the rest of your constructor has run. `ClassInjector.IsConstructing(this)` is true during that time.
+The game's constructor can call methods you override before your `OnCreated` or the rest of your constructor has run. `ClassInjector.IsConstructing(this)` is true during that time.
 
 ### Fields the game can see
 
@@ -176,10 +202,16 @@ The game can't see ordinary C# fields and properties. That is fine for values on
 using SPTushonka.GameClasses;
 
 [GameClass]
-public partial class FoldableBackpackTemplate : BackpackTemplate
+public partial class FoldableBackpackTemplate : BackpackTemplate, IFoldableComponentTemplate
 {
     [GameField]
     public partial bool Foldable { get; set; }
+
+    [GameField]
+    public partial string FoldedSlot { get; set; }
+
+    [GameField]
+    public partial int SizeReduceRight { get; set; }
 
     [GameField("SizeReduceDown")]
     public partial int RowsWhenFolded { get; set; }
@@ -187,6 +219,7 @@ public partial class FoldableBackpackTemplate : BackpackTemplate
 ```
 
 - The class and its properties have to be `partial` (`SPT0401`, `SPT0402`).
+- `[GameField]` only goes on properties. Put `[Il2CppFieldName("Name")]` on a field you write yourself.
 - The game uses the name of the property in its JSON. Pass another name to `[GameField]` if the JSON uses one. The game ignores `[JsonPropertyName]` (`SPT0309`).
 - The property needs a type the game knows, such as `Il2CppStringArray` instead of `string[]` (`SPT0403`).
 - Use `[GameComponent]` for the components of an item, or the game doesn't save them (`SPT0308`).
