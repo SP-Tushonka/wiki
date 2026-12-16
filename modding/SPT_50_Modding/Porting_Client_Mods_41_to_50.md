@@ -2,7 +2,7 @@
 title: Porting Client Mods from SPT 4.1 to 5.0
 description: A checklist for moving a BepInEx 5 client mod to SPT 5.0
 published: true
-date: 2026-12-15T00:00:00.000Z
+date: 2026-12-16T00:00:00.000Z
 tags: modding
 editor: markdown
 dateCreated: 2026-12-07T00:00:00.000Z
@@ -13,7 +13,7 @@ dateCreated: 2026-12-07T00:00:00.000Z
 
 A 4.1 client mod does not load on 5.0 without changes. The game moved from Mono to IL2CPP and BepInEx moved from 5 to 6. You can keep most of your mod's logic, but the code around it changes. Work through the sections below in order, then read [Working with IL2CPP](/modding/SPT_50_Modding/Working_With_IL2CPP) for the details behind each step.
 
-Server mods need far less. Change the package versions as described in [NuGet packages](/modding/NuGet_Packages#server-mods) and rebuild.
+Server mods need far less. [Porting server mods](/modding/SPT_50_Modding/Porting_Server_Mods_41_to_50) covers those.
 
 ## 1. The project
 

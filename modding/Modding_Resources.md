@@ -45,6 +45,7 @@ Resources to get started making mods. It is recommended to begin with server mod
 - [Client modding guide](/modding/SPT_50_Modding/Client_Modding_Guide_50)
 - [Working with IL2CPP](/modding/SPT_50_Modding/Working_With_IL2CPP)
 - [Porting client mods from 4.1](/modding/SPT_50_Modding/Porting_Client_Mods_41_to_50)
+- [Porting server mods from 4.1](/modding/SPT_50_Modding/Porting_Server_Mods_41_to_50)
 - [Reading the game's native code](/modding/SPT_50_Modding/Reading_Native_Code)
 
 ### Item Creation
