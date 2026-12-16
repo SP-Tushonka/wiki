@@ -2,7 +2,7 @@
 title: NuGet Packages
 description: The packages to build client and server mods against
 published: true
-date: 2026-12-15T00:00:00.000Z
+date: 2026-12-16T00:00:00.000Z
 tags: modding
 editor: markdown
 dateCreated: 2026-12-07T00:00:00.000Z
@@ -13,9 +13,50 @@ dateCreated: 2026-12-07T00:00:00.000Z
 
 Client mods build against packages from the SP-Tushonka NuGet feed. You do not need a game install to compile, and nobody has to commit game files to a repository. Server mods use packages from nuget.org.
 
+- [Server mods for SPT 4.1 and 5.0](#server-mods)
+- [Client mods for SPT 5.0](#client-mods-for-spt-50)
+- [Client mods for SPT 4.1](#client-mods-for-spt-41)
+
+## Server mods
+
+The packages are on nuget.org, so you can skip the SP-Tushonka feed for a server mod. Use version `4.1.*` for SPT 4.1 and `5.0.0-pre.*` for SPT 5.0.
+
+| Package | What it is |
+|---|---|
+| `SPTushonka.Server.Core` | The server itself, with its services, helpers, database tables and configs |
+| `SPTushonka.DI` | The `[Injectable]` attribute |
+| `SPTushonka.Common` | Shared code such as the logger |
+| `SPTushonka.Reflection` | `AbstractPatch`, for Harmony patches on server code. Only add it if you patch |
+| `SPTushonka.Server.Web` | Pages and settings in the server's [web interface](/modding/SPT_41_Modding/server/Mod_Web_Pages). Only add it if your mod has some |
+
+A server mod project for SPT 5.0:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.*" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.*" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.*" />
+  </ItemGroup>
+
+</Project>
+```
+
+For SPT 4.1, only the three versions change. The namespaces start with `SPTarkov` on both, such as `SPTarkov.Server.Core` and `SPTarkov.DI`.
+
+The [server mod examples](https://github.com/SP-Tushonka/server-mod-examples) have a project for most things a mod can do. They target 4.1, so change the versions to try one on 5.0. [Porting server mods from 4.1](/modding/SPT_50_Modding/Porting_Server_Mods_41_to_50) lists what else to change.
+
 ## The feed
 
-The feed lives at `https://nuget.sp-tushonka.com/v3/index.json`. Add this `nuget.config` next to your `.sln` or `.slnx`. It is the same for SPT 4.1 and 5.0.
+Client mods need this feed. It lives at `https://nuget.sp-tushonka.com/v3/index.json`. Add this `nuget.config` next to your `.sln` or `.slnx`. It is the same for SPT 4.1 and 5.0.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -40,7 +81,7 @@ The feed lives at `https://nuget.sp-tushonka.com/v3/index.json`. Add this `nuget
 </configuration>
 ```
 
-Keep the source mapping. It makes NuGet take the packages listed there from the SP-Tushonka feed and everything else from nuget.org. The official BepInEx feed and nuget.org publish packages under the same `BepInEx.*` and `Il2CppInterop.*` ids. Without the mapping NuGet can pick one of those, and it will not match what SPT ships.
+Keep the source mapping. It makes NuGet take the packages listed there from the SP-Tushonka feed and everything else from nuget.org. The official BepInEx feed and nuget.org publish packages under the same `BepInEx.*` and `Il2CppInterop.*` ids. Without the mapping NuGet can pick one of those, and it will not match what SPT ships. The feed has the server packages too, so client and server projects can share this file.
 
 ## Client mods for SPT 5.0
 
@@ -148,20 +189,6 @@ A client mod project for SPT 4.1:
 - Every member of `Assembly-CSharp` is public in the package, so you can use the game's private fields and methods directly. Keep `AllowUnsafeBlocks` for that. Without it the game throws a `FieldAccessException` or `MethodAccessException` when your mod touches one.
 - The assemblies have no method bodies here either. To read the game's code, open `[game folder]\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll` in dnSpy.
 - The warnings in your IDE are for SPT 5.0 only.
-
-## Server mods
-
-Server packages are on nuget.org, so server mods do not need the SP-Tushonka feed. Use version `4.1.*` for SPT 4.1. SPT 5.0 server builds are published as `5.0.0-pre.<timestamp>`:
-
-```xml
-<ItemGroup>
-  <PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.*" />
-  <PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.*" />
-  <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.*" />
-</ItemGroup>
-```
-
-The namespaces are `SPTarkov.Server.Core`, `SPTarkov.DI` and `SPTarkov.Common` on both versions. The [server mod examples](https://github.com/SP-Tushonka/server-mod-examples) build on 5.0 once you change those three versions.
 
 # See also
 [SPT 4.1 Modding](/modding/SPT_41_Modding)
