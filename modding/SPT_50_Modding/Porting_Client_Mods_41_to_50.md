@@ -32,6 +32,8 @@ Server mods need far less. [Porting server mods](/modding/SPT_50_Modding/Porting
 | `Logger.LogInfo(...)` | `Log.LogInfo(...)` |
 | `Info.Metadata.Version` | `MetadataHelper.GetMetadata(this).Version` |
 | `Update`, `OnGUI` and coroutines on the plugin | Move them to a `MonoBehaviour` and add it with `AddComponent<T>()` |
+| `Chainloader.PluginInfos` | `IL2CPPChainloader.Instance.Plugins` |
+| `Chainloader.DependencyErrors` | `IL2CPPChainloader.Instance.DependencyErrors` |
 | `Config.Bind(...)` | Unchanged |
 
 Every `MonoBehaviour` of yours needs a public constructor that takes an `IntPtr`:
@@ -44,6 +46,18 @@ public class MyComponent : MonoBehaviour
     }
 }
 ```
+
+To check if another mod is installed, use `IL2CPPChainloader.Instance` where you used `Chainloader`:
+
+```diff
+- using BepInEx.Bootstrap;
++ using BepInEx.Unity.IL2CPP;
+
+- if (Chainloader.PluginInfos.TryGetValue("com.other.mod", out var otherMod))
++ if (IL2CPPChainloader.Instance.Plugins.TryGetValue("com.other.mod", out var otherMod))
+```
+
+`otherMod.Metadata` works as before. `otherMod.Instance` is an `object` now, so cast it to `BasePlugin` to reach the other mod's `Config`.
 
 ## 3. SPT dependencies and namespaces
 
