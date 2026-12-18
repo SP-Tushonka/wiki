@@ -33,6 +33,7 @@ SPT 4.1 runs on game client `0.16.9.5.40743`, which uses Mono on Unity `2022.3.4
 ## Client and server mods
 
 - [Changes since 4.1.4](/modding/SPT_41_Modding/414_Changes) lists what can break either kind of mod after 4.1.4.
+- [Changes from 4.1.6 to 4.1.7](/modding/SPT_41_Modding/417_Changes) lists what can break either kind of mod on 4.1.7.
 - [Enum extensions](/modding/SPT_41_Modding/EnumExtensions) shows how to add values to the game's and the server's enums.
 
 # See also

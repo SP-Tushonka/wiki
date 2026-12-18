@@ -80,7 +80,20 @@ Blazor pages go anywhere in your project. The server picks them up from your ass
 
 Make the `@page` route match the `HomePage` you set in your metadata, otherwise the card links nowhere.
 
-Pick a route that won't collide with another mod. Prefixing everything with your mod name is usually enough.
+Pick a route that won't collide with another mod. Prefixing everything with your mod name is usually enough. From 4.1.7 a route that is invalid or already taken keeps all pages of your mod from loading, and the server logs the reason.
+
+### Who can open it
+
+From 4.1.7 visitors have to sign in to the SIC before they can open your page. The server signs you in by itself when you open the page on the same PC, so test it from another device too.
+
+Add `[AllowAnonymous]` to a page that everyone may open.
+
+```razor
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+```
+
+On 4.1.6 and older, a page is public unless it has `@attribute [Authorize]`.
 
 ## Static files
 
