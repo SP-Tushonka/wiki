@@ -55,9 +55,28 @@ To restore a backup of a profile:
 
 Nearly all mods can be added to an existing profile. However, **removing some mods might be impossible without making a new profile**. Mods that add new traders, quests, or items fall under that category. Always **read the modpage**, as the author should specify if a mod is unsafe to remove from a profile.
 
+### SPT 4.1.7 and newer
+
+SPT handles removed mods by itself. When the server starts, it takes the items, traders, quests and other content of missing mods out of your profile and stores them. You get a mail in the game that lists what it stored. Install the mod again and the content comes back on the next start.
+
+SPT can't store modded items that your scav carries. It deletes those.
+
+To delete the stored content for good:
+
+1. Close your game, launcher and server.
+2. Make a backup of your profile.
+3. Open `\SPT_Runtime\SPT_Data\configs\core.json` in a text editor like Notepad.
+4. Set `purgeDisabledModdedContent` from `false` to `true`.
+5. Save your changes and launch SPT.
+
+> Set it back to `false` afterwards. While it is on, SPT deletes the content of any mod you remove.
+{.is-warning}
+
+### SPT 4.1.6 and older
+
 If you removed a mod that broke your profile, SPT can try fixing it. **This is not guaranteed to work**. SPT will do the best it can to remove any item that's in your profile from the removed mod, but some mods make irreversible changes to your profile.
 
-1. Open `\SPT_Runtime\SPT_Data\Server\configs\core.json` in a text editor like Notepad.
+1. Open `\SPT_Runtime\SPT_Data\configs\core.json` in a text editor like Notepad.
 2. Set `removeModItemsFromProfile` from `false` to `true`.
 3. Set `removeInvalidTradersFromProfile` from `false` to `true`.
 4. Save your changes.
