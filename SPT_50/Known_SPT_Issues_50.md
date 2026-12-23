@@ -11,7 +11,7 @@ dateCreated: 2026-12-23T00:00:00.000Z
 > This page applies to SPT version `5.0`
 {.is-info}
 
-## `Fatal error: The required BattlEye service is not running`
+## Fatal error: The required BattlEye service is not running
 Your antivirus deleted `[game folder]\version.dll`, or the install never finished writing it.
 
 That file is SPT's loader. Without it nothing turns the game into SPT, so it starts up as Live and asks Windows for BattlEye.
@@ -44,7 +44,7 @@ Add the whole game folder as an exception and restore anything already quarantin
 
 To check what Microsoft Defender took, open `Windows Security` > `Virus & threat protection` > `Protection history`.
 
-## `Could not load file or assembly 'X'. An Application Control policy has blocked the file.`
+## Could not load file or assembly 'X'. An Application Control policy has blocked the file.
 In `Windows Security` > `App & browser control` > `Smart App Control settings` select `Off`.
 
 ## The launcher fails to patch the game and names a file
