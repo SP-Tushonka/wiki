@@ -58,6 +58,8 @@ From [here](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) download th
 - `ASP.NET Core Runtime`
 - `.NET Desktop Runtime`
 
+Take the newest `10.0.x` on that page. Anything newer than the version the launcher asks for is fine, it does not have to match.
+
 If it tells you that you already have them installed, then use the repair option. Restart your PC after.
 
 <div style="margin-top: 20px;"></div>
