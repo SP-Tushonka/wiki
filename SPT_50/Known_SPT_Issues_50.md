@@ -77,5 +77,4 @@ When the game closes on its own, these three files say which step it reached. Ch
 A `tushonka.fault.*.log` next to them means the game crashed and the loader wrote a report. Attach it when you open a ticket.
 
 # See also
-[Bleeding Edge Install Instructions for SPT 5.0](/SPT_50/bleeding-edge-install-instructions)
 [Reporting Issues](/Reporting_Issues)
