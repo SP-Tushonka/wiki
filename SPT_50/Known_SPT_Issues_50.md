@@ -77,6 +77,3 @@ When the game closes on its own, these three files say which step it reached. Ch
 | `[game folder]\BepInEx\ErrorLog.log` | BepInEx | A crash was caught and written out. |
 
 A `tushonka.fault.*.log` next to them means the game crashed and the loader wrote a report. Attach it when you open a ticket.
-
-# See also
-[Reporting Issues](/Reporting_Issues)
