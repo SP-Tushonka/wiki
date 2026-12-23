@@ -40,7 +40,7 @@ Reportedly Malwarebytes and Kaspersky also have this issue.
 ## Game freezes, LogOutput contains `[Error  :ModulePatch] BattlEyePatch: HarmonyLib.HarmonyException: IL Compile Error (unknown location)`
 If enabled, turn off `Set Game Path` in the SPT Launcher.
 
-## `Could not load file or assembly 'X'. An Application Control policy has blocked the file.`
+## Could not load file or assembly 'X'. An Application Control policy has blocked the file.
 In `Windows Security` > `App & browser control` > `Smart App Control settings` select `Off`.
 
 # See also
