@@ -2,20 +2,10 @@
 title: WTT_Vol1
 description: 
 published: true
-date: 2026-08-08T11:44:38.300Z
+date: 2026-12-28T10:20:17.524Z
 tags: 
 editor: markdown
 dateCreated: 2026-08-08T11:25:33.297Z
----
-
----
-title: WTT - Item Creation Guides Vol. 1: Intro to Static Objects
-description: 
-published: true
-date: 2025-11-01T19:47:34.344Z
-tags: modding
-editor: markdown
-dateCreated: 2025-11-01T08:26:02.663Z
 ---
 
 > This page applies to any SPT version
@@ -27,7 +17,8 @@ dateCreated: 2025-11-01T08:26:02.663Z
 
 - [Blender (v3.0+ recommended)](https://www.blender.org/)
 - [Unity Hub](https://unity.com/unity-hub)
-- [Escape from Tarkov SDK](https://github.com/S3RAPH-1M/EscapeFromTarkov-SDK)
+- [Escape from Tarkov SDK](https://github.com/S3RAPH-1M/EscapeFromTarkov-SDK) <- Pre SPT 5.0
+- [Escape from Tarkov SDK for Unity 6](https://github.com/WelcomeToThursday/WTT-SDK-Public/tree/unity6) <- Post SPT 5.0
 - A 3D Model Sources:
 	- [Sketchfab](https://sketchfab.com/) (filter by Low Poly + Free Download)
 	- [TurboSquid](https://www.turbosquid.com/) (search for Game Ready models)
