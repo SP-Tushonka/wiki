@@ -2,7 +2,7 @@
 title: WTT_Vol1
 description: 
 published: true
-date: 2026-12-28T10:20:17.524Z
+date: 2026-12-28T10:23:31.356Z
 tags: 
 editor: markdown
 dateCreated: 2026-08-08T11:25:33.297Z
@@ -17,8 +17,9 @@ dateCreated: 2026-08-08T11:25:33.297Z
 
 - [Blender (v3.0+ recommended)](https://www.blender.org/)
 - [Unity Hub](https://unity.com/unity-hub)
-- [Escape from Tarkov SDK](https://github.com/S3RAPH-1M/EscapeFromTarkov-SDK) <- Pre SPT 5.0
-- [Escape from Tarkov SDK for Unity 6](https://github.com/WelcomeToThursday/WTT-SDK-Public/tree/unity6) <- Post SPT 5.0
+- Escape from Tarkov SDK
+	- SPT 4.1 or older: [Escape from Tarkov SDK](https://github.com/WelcomeToThursday/WTT-SDK-Public/tree/main)
+  - SPT 5.0 or newer: [Escape from Tarkov SDK for Unity 6](https://github.com/WelcomeToThursday/WTT-SDK-Public/tree/unity6)
 - A 3D Model Sources:
 	- [Sketchfab](https://sketchfab.com/) (filter by Low Poly + Free Download)
 	- [TurboSquid](https://www.turbosquid.com/) (search for Game Ready models)
